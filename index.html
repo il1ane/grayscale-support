@@ -44,6 +44,14 @@
       box-shadow: var(--shadow);
     }
 
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
     .brand {
       display: inline-block;
       padding: 7px 14px;
@@ -52,7 +60,30 @@
       letter-spacing: 0.01em;
       color: #0c0c0c;
       background: linear-gradient(90deg, var(--accent), var(--accent2));
-      margin-bottom: 16px;
+    }
+
+    .language-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .language-button {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      padding: 8px 9px;
+    }
+
+    .language-button[aria-pressed="true"] {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.34);
     }
 
     h1 {
@@ -98,44 +129,326 @@
       color: var(--muted);
       font-size: 14px;
     }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100%, calc(100% - 20px));
+        margin: 20px auto;
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: 20px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .language-switcher {
+        justify-content: flex-start;
+      }
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="card">
-      <div class="brand">Grayscale</div>
-      <h1>Support</h1>
-      <p>
-        Need help with Grayscale? Use the support channel below and include your device model, iOS version, and a short video or screenshot of the issue.
-      </p>
-
-      <h2>Contact Support</h2>
-      <p>
-        Email support at <a href="mailto:lessnoisetools@icloud.com">lessnoisetools@icloud.com</a> or create a support request here:
-      </p>
-      <a class="cta" href="https://github.com/il1ane/grayscale-support/issues/new" target="_blank" rel="noreferrer">
-        Open Support Request
-      </a>
-
-      <h2>Setup Help</h2>
-      <ul>
-        <li>Open the Grayscale app once after installation.</li>
-        <li>Go to Settings &gt; Safari &gt; Extensions.</li>
-        <li>Enable Grayscale and allow it on websites.</li>
-        <li>Refresh open tabs to apply changes.</li>
-      </ul>
-
-      <h2>Common Questions</h2>
-      <ul>
-        <li><strong>Whitelist not applying?</strong> Remove and re-add the domain without "www".</li>
-        <li><strong>No grayscale on an open tab?</strong> Reload the page after changing settings.</li>
-        <li><strong>Privacy?</strong> Grayscale collects no personal data, no tracking, and no analytics.</li>
-      </ul>
-
-      <div class="footer">
-        Grayscale Support Page
+      <div class="topbar">
+        <div class="brand">Grayscale</div>
+        <div class="language-switcher" aria-label="Language selector">
+          <button class="language-button" type="button" data-lang="en" aria-label="English">🇺🇸</button>
+          <button class="language-button" type="button" data-lang="fr" aria-label="Français">🇫🇷</button>
+          <button class="language-button" type="button" data-lang="es" aria-label="Español">🇪🇸</button>
+          <button class="language-button" type="button" data-lang="ja" aria-label="日本語">🇯🇵</button>
+          <button class="language-button" type="button" data-lang="de" aria-label="Deutsch">🇩🇪</button>
+          <button class="language-button" type="button" data-lang="zh" aria-label="简体中文">🇨🇳</button>
+          <button class="language-button" type="button" data-lang="pt" aria-label="Português">🇵🇹</button>
+          <button class="language-button" type="button" data-lang="it" aria-label="Italiano">🇮🇹</button>
+        </div>
       </div>
+
+      <h1 data-i18n="title">Support</h1>
+      <p data-i18n="intro">Need help with Grayscale? Use the support channel below and include your device model, iOS version, and a short video or screenshot of the issue.</p>
+
+      <h2 data-i18n="contactTitle">Contact Support</h2>
+      <p>
+        <span data-i18n="contactText">Email support at</span>
+        <a href="mailto:lessnoisetools@icloud.com">lessnoisetools@icloud.com</a>
+        <span data-i18n="contactTextAfter">or create a support request here:</span>
+      </p>
+      <a class="cta" href="https://github.com/il1ane/grayscale-support/issues/new" target="_blank" rel="noreferrer" data-i18n="cta">Open Support Request</a>
+
+      <h2 data-i18n="setupTitle">Setup Help</h2>
+      <ul data-i18n-list="setup"></ul>
+
+      <h2 data-i18n="questionsTitle">Common Questions</h2>
+      <ul data-i18n-list="questions"></ul>
+
+      <div class="footer" data-i18n="footer">Grayscale Support Page</div>
     </section>
   </main>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Support",
+        metaTitle: "Grayscale Support",
+        metaDescription: "Support page for Grayscale",
+        intro: "Need help with Grayscale? Use the support channel below and include your device model, iOS version, and a short video or screenshot of the issue.",
+        contactTitle: "Contact Support",
+        contactText: "Email support at",
+        contactTextAfter: "or create a support request here:",
+        cta: "Open Support Request",
+        setupTitle: "Setup Help",
+        setup: [
+          "Open the Grayscale app once after installation.",
+          "Go to Settings > Safari > Extensions.",
+          "Enable Grayscale and allow it on websites.",
+          "Refresh open tabs to apply changes."
+        ],
+        questionsTitle: "Common Questions",
+        questions: [
+          "Whitelist not applying? Remove and re-add the domain without \"www\".",
+          "No grayscale on an open tab? Reload the page after changing settings.",
+          "Privacy? Grayscale collects no personal data, no tracking, and no analytics."
+        ],
+        footer: "Grayscale Support Page"
+      },
+      fr: {
+        title: "Support",
+        metaTitle: "Support Grayscale",
+        metaDescription: "Page de support pour Grayscale",
+        intro: "Besoin d’aide avec Grayscale ? Utilisez le canal de support ci-dessous et indiquez votre modèle d’appareil, votre version d’iOS, ainsi qu’une courte vidéo ou capture d’écran du problème.",
+        contactTitle: "Contacter le support",
+        contactText: "Envoyez un e-mail au support à",
+        contactTextAfter: "ou créez une demande de support ici :",
+        cta: "Ouvrir une demande de support",
+        setupTitle: "Aide à l’installation",
+        setup: [
+          "Ouvrez l’app Grayscale une fois après l’installation.",
+          "Allez dans Réglages > Safari > Extensions.",
+          "Activez Grayscale et autorisez-la sur les sites web.",
+          "Actualisez les onglets ouverts pour appliquer les changements."
+        ],
+        questionsTitle: "Questions fréquentes",
+        questions: [
+          "La whitelist ne s’applique pas ? Supprimez puis ajoutez à nouveau le domaine sans \"www\".",
+          "Pas de noir et blanc sur un onglet ouvert ? Rechargez la page après avoir modifié les réglages.",
+          "Confidentialité ? Grayscale ne collecte aucune donnée personnelle, aucun suivi et aucune analyse."
+        ],
+        footer: "Page de support Grayscale"
+      },
+      es: {
+        title: "Soporte",
+        metaTitle: "Soporte de Grayscale",
+        metaDescription: "Página de soporte de Grayscale",
+        intro: "¿Necesitas ayuda con Grayscale? Usa el canal de soporte de abajo e incluye el modelo de tu dispositivo, la versión de iOS y un breve video o captura del problema.",
+        contactTitle: "Contactar con soporte",
+        contactText: "Escribe al soporte en",
+        contactTextAfter: "o crea una solicitud de soporte aquí:",
+        cta: "Abrir solicitud de soporte",
+        setupTitle: "Ayuda de configuración",
+        setup: [
+          "Abre la app Grayscale una vez después de instalarla.",
+          "Ve a Ajustes > Safari > Extensiones.",
+          "Activa Grayscale y permite su uso en sitios web.",
+          "Actualiza las pestañas abiertas para aplicar los cambios."
+        ],
+        questionsTitle: "Preguntas frecuentes",
+        questions: [
+          "¿La lista blanca no se aplica? Elimina y vuelve a añadir el dominio sin \"www\".",
+          "¿No aparece el blanco y negro en una pestaña abierta? Recarga la página después de cambiar los ajustes.",
+          "¿Privacidad? Grayscale no recopila datos personales, no usa seguimiento ni analíticas."
+        ],
+        footer: "Página de soporte de Grayscale"
+      },
+      ja: {
+        title: "サポート",
+        metaTitle: "Grayscale サポート",
+        metaDescription: "Grayscale のサポートページ",
+        intro: "Grayscaleについてお困りですか？下のサポート窓口から、デバイスのモデル、iOSのバージョン、問題が分かる短い動画またはスクリーンショットを添えてご連絡ください。",
+        contactTitle: "サポートに連絡",
+        contactText: "サポートへのメールはこちら:",
+        contactTextAfter: "または、こちらからサポートリクエストを作成できます:",
+        cta: "サポートリクエストを開く",
+        setupTitle: "設定方法",
+        setup: [
+          "インストール後、Grayscaleアプリを一度開きます。",
+          "設定 > Safari > 拡張機能 に移動します。",
+          "Grayscaleを有効にし、Webサイトでの使用を許可します。",
+          "開いているタブを再読み込みして変更を適用します。"
+        ],
+        questionsTitle: "よくある質問",
+        questions: [
+          "ホワイトリストが反映されませんか？ドメインから「www」を外して、削除後もう一度追加してください。",
+          "開いているタブが白黒になりませんか？設定変更後にページを再読み込みしてください。",
+          "プライバシーについて。Grayscaleは個人データ、トラッキング、分析データを一切収集しません。"
+        ],
+        footer: "Grayscale サポートページ"
+      },
+      de: {
+        title: "Support",
+        metaTitle: "Grayscale Support",
+        metaDescription: "Support-Seite für Grayscale",
+        intro: "Brauchst du Hilfe mit Grayscale? Nutze den Support-Kanal unten und füge dein Gerätemodell, deine iOS-Version sowie ein kurzes Video oder einen Screenshot des Problems hinzu.",
+        contactTitle: "Support kontaktieren",
+        contactText: "Schreibe dem Support an",
+        contactTextAfter: "oder erstelle hier eine Support-Anfrage:",
+        cta: "Support-Anfrage öffnen",
+        setupTitle: "Hilfe bei der Einrichtung",
+        setup: [
+          "Öffne die Grayscale-App nach der Installation einmal.",
+          "Gehe zu Einstellungen > Safari > Erweiterungen.",
+          "Aktiviere Grayscale und erlaube die Nutzung auf Websites.",
+          "Aktualisiere offene Tabs, um die Änderungen anzuwenden."
+        ],
+        questionsTitle: "Häufige Fragen",
+        questions: [
+          "Whitelist wird nicht angewendet? Entferne die Domain und füge sie ohne \"www\" erneut hinzu.",
+          "Kein Schwarz-Weiß auf einem geöffneten Tab? Lade die Seite nach dem Ändern der Einstellungen neu.",
+          "Datenschutz? Grayscale sammelt keine personenbezogenen Daten, kein Tracking und keine Analysen."
+        ],
+        footer: "Grayscale Support-Seite"
+      },
+      zh: {
+        title: "支持",
+        metaTitle: "Grayscale 支持",
+        metaDescription: "Grayscale 支持页面",
+        intro: "需要 Grayscale 的帮助？请使用下方支持渠道，并附上你的设备型号、iOS 版本，以及能说明问题的短视频或截图。",
+        contactTitle: "联系支持",
+        contactText: "发送邮件至",
+        contactTextAfter: "或在这里创建支持请求：",
+        cta: "打开支持请求",
+        setupTitle: "设置帮助",
+        setup: [
+          "安装后先打开一次 Grayscale 应用。",
+          "前往 设置 > Safari > 扩展。",
+          "启用 Grayscale，并允许它在网站上运行。",
+          "刷新已打开的标签页以应用更改。"
+        ],
+        questionsTitle: "常见问题",
+        questions: [
+          "白名单没有生效？请删除该域名，并在不包含“www”的情况下重新添加。",
+          "已打开的标签页没有变成黑白？更改设置后请重新加载页面。",
+          "隐私？Grayscale 不收集个人数据，不进行跟踪，也不使用分析。"
+        ],
+        footer: "Grayscale 支持页面"
+      },
+      pt: {
+        title: "Suporte",
+        metaTitle: "Suporte do Grayscale",
+        metaDescription: "Página de suporte do Grayscale",
+        intro: "Precisas de ajuda com o Grayscale? Usa o canal de suporte abaixo e inclui o modelo do teu dispositivo, a versão do iOS e um vídeo curto ou uma captura de ecrã do problema.",
+        contactTitle: "Contactar o suporte",
+        contactText: "Envia um e-mail para o suporte em",
+        contactTextAfter: "ou cria um pedido de suporte aqui:",
+        cta: "Abrir pedido de suporte",
+        setupTitle: "Ajuda de configuração",
+        setup: [
+          "Abre a app Grayscale uma vez após a instalação.",
+          "Vai a Definições > Safari > Extensões.",
+          "Ativa o Grayscale e permite a utilização em sites.",
+          "Atualiza os separadores abertos para aplicar as alterações."
+        ],
+        questionsTitle: "Perguntas frequentes",
+        questions: [
+          "A lista branca não está a funcionar? Remove e volta a adicionar o domínio sem \"www\".",
+          "Sem preto e branco num separador aberto? Recarrega a página depois de alterar as definições.",
+          "Privacidade? O Grayscale não recolhe dados pessoais, não faz rastreio e não usa análises."
+        ],
+        footer: "Página de suporte do Grayscale"
+      },
+      it: {
+        title: "Supporto",
+        metaTitle: "Supporto Grayscale",
+        metaDescription: "Pagina di supporto per Grayscale",
+        intro: "Hai bisogno di aiuto con Grayscale? Usa il canale di supporto qui sotto e includi il modello del dispositivo, la versione di iOS e un breve video o screenshot del problema.",
+        contactTitle: "Contatta il supporto",
+        contactText: "Scrivi al supporto a",
+        contactTextAfter: "oppure crea una richiesta di supporto qui:",
+        cta: "Apri richiesta di supporto",
+        setupTitle: "Aiuto per la configurazione",
+        setup: [
+          "Apri l’app Grayscale una volta dopo l’installazione.",
+          "Vai in Impostazioni > Safari > Estensioni.",
+          "Attiva Grayscale e autorizzala sui siti web.",
+          "Aggiorna le schede aperte per applicare le modifiche."
+        ],
+        questionsTitle: "Domande frequenti",
+        questions: [
+          "La whitelist non si applica? Rimuovi e aggiungi di nuovo il dominio senza \"www\".",
+          "Niente bianco e nero in una scheda aperta? Ricarica la pagina dopo aver cambiato le impostazioni.",
+          "Privacy? Grayscale non raccoglie dati personali, non usa tracciamento né analisi."
+        ],
+        footer: "Pagina di supporto Grayscale"
+      }
+    };
+
+    const aliases = {
+      en: "en",
+      fr: "fr",
+      es: "es",
+      ja: "ja",
+      de: "de",
+      zh: "zh",
+      "zh-cn": "zh",
+      "zh-hans": "zh",
+      pt: "pt",
+      "pt-pt": "pt",
+      "pt-br": "pt",
+      it: "it"
+    };
+
+    const buttons = document.querySelectorAll(".language-button");
+    const storedLanguage = localStorage.getItem("grayscale-support-language");
+    const browserLanguage = navigator.language.toLowerCase();
+    const initialLanguage = normalizeLanguage(storedLanguage || browserLanguage);
+
+    function normalizeLanguage(language) {
+      if (!language) return "en";
+      const normalized = language.toLowerCase();
+      return aliases[normalized] || aliases[normalized.split("-")[0]] || "en";
+    }
+
+    function renderList(key, items) {
+      const list = document.querySelector(`[data-i18n-list="${key}"]`);
+      list.innerHTML = "";
+      items.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      });
+    }
+
+    function setLanguage(language) {
+      const selected = normalizeLanguage(language);
+      const copy = translations[selected] || translations.en;
+
+      document.documentElement.lang = selected === "zh" ? "zh-Hans" : selected;
+      document.title = copy.metaTitle;
+      document.querySelector('meta[name="description"]').setAttribute("content", copy.metaDescription);
+
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        node.textContent = copy[node.dataset.i18n];
+      });
+
+      renderList("setup", copy.setup);
+      renderList("questions", copy.questions);
+
+      buttons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.lang === selected));
+      });
+
+      localStorage.setItem("grayscale-support-language", selected);
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    });
+
+    setLanguage(initialLanguage);
+  </script>
 </body>
 </html>
